@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WealthLens v2</title>
+
+<!-- PWA Meta -->
+<meta name="theme-color" content="#080b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WealthLens">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Personal Investment Portfolio Manager">
+
+<!-- Apple Touch Icon -->
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDUgNzkuMTYzNDk5LCAyMDE4LzA4LzEzLTE2OjQwOjIyICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOSAoV2luZG93cykiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MzlFODM4MzFDMzMxMTFFOUEzMkRFMkZDOTg4NUI2NTMiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MzlFODM4MzJDMzMxMTFFOUEzMkRFMkZDOTg4NUI2NTMiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDozOUU4MzgyRkMzMzExMUU5QTMyREUyRkM5ODg1QjY1MyIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDozOUU4MzgzMEMzMzExMUU5QTMyREUyRkM5ODg1QjY1MyIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PsNYoiAAAADRSURBVHja7NKxAQAgDMCw8P/QOgGL0AV2dWBm5j8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIADCwABBgAkfQKGAAAAAElFTkSuQmCC">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg:#080b10;--s1:#0e1219;--s2:#141920;--s3:#1a2030;--s4:#202838;
+  --b1:#232d3f;--b2:#2c3a52;--b3:#374762;
+  --t1:#dde5f0;--t2:#7d8fa6;--t3:#4a5a72;--t4:#2e3d56;
+  --gold:#c8a44a;--gold2:#e5c46a;--gold3:rgba(200,164,74,.13);
+  --green:#2ecc8e;--gd:rgba(46,204,142,.1);
+  --red:#e85555;--rd:rgba(232,85,85,.1);
+  --blue:#4a9eff;--bd:rgba(74,158,255,.1);
+  --purple:#9b6dff;--pd:rgba(155,109,255,.1);
+  --r:12px;--rs:8px;--rx:18px;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--t1);font-family:'Poppins',sans-serif;font-size:14px;display:flex;flex-direction:column}
+
+/* ── LOCK SCREEN ── */
+#lockScreen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.lock-logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:32px;color:var(--gold)}
+.lock-sub{font-size:13px;color:var(--t3);margin-top:-18px}
+.pin-dots{display:flex;gap:16px;margin:8px 0}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--b2);transition:all .2s}
+.pin-dot.filled{background:var(--gold);border-color:var(--gold)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
+.pin-key{width:72px;height:72px;border-radius:50%;border:1px solid var(--b2);background:var(--s2);color:var(--t1);font-size:20px;font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.pin-key:active{background:var(--b2);transform:scale(.94)}
+.pin-key.clear{font-size:13px;color:var(--t3)}
+.pin-key.enter{background:var(--gold);color:#0a0c0f;border-color:var(--gold)}
+.pin-err{color:var(--red);font-size:13px;min-height:20px;text-align:center}
+.pin-setup-note{font-size:12px;color:var(--t3);text-align:center;max-width:260px}
+
+/* ── TOP BAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--s1);border-bottom:1px solid var(--b1);flex-shrink:0;position:relative;z-index:10}
+.logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:20px;color:var(--gold)}
+.logo-ver{font-size:10px;color:var(--t3);margin-left:4px;font-family:'Poppins',sans-serif;font-weight:400}
+.topbar-right{display:flex;gap:8px;align-items:center}
+.sync-badge{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t3);padding:4px 10px;border-radius:20px;background:var(--s2);border:1px solid var(--b1)}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.sdot.ok{background:var(--green)}
+
+/* ── NAV ── */
+.nav{display:flex;background:var(--s1);border-bottom:1px solid var(--b1);overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.nav::-webkit-scrollbar{display:none}
+.nav-tab{flex:1;min-width:80px;padding:11px 8px 9px;border:none;background:none;color:var(--t3);font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav-tab .nav-icon{font-size:16px}
+.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-tab:hover:not(.active){color:var(--t2)}
+
+/* ── SCROLLABLE CONTENT ── */
+.pages{flex:1;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--b2) transparent;display:none;padding:16px}
+.page.active{display:block}
+.inner{max-width:600px;margin:0 auto}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 18px;border-radius:var(--rs);border:none;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-gold{background:var(--gold);color:#08090d}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{background:var(--s3);color:var(--t2);border:1px solid var(--b1)}
+.btn-ghost:hover{border-color:var(--b2);color:var(--t1)}
+.btn-danger{background:var(--rd);color:var(--red);border:1px solid rgba(232,85,85,.25)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-xs{padding:4px 9px;font-size:11px}
+.btn-icon{padding:7px;border-radius:var(--rs)}
+.btn-full{width:100%;justify-content:center}
+
+/* ── CARDS ── */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.card-title{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sec-title{font-size:15px;font-weight:700}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(145deg,#0c1420 0%,#0f1a24 50%,#0c1a12 100%);border:1px solid var(--b1);border-radius:var(--rx);padding:22px 20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,74,.07) 0%,transparent 70%)}
+.hero-label{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.hero-val{font-family:'Poppins',sans-serif;font-weight:600;font-size:38px;color:var(--t1);line-height:1;margin-bottom:4px}
+.hero-chg{font-size:12px;color:var(--green);display:flex;align-items:center;gap:5px}
+.hero-chg.neg{color:var(--red)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.hero-stat{background:rgba(255,255,255,.03);border-radius:8px;padding:10px 12px;border:1px solid rgba(255,255,255,.04)}
+.hs-label{font-size:10px;color:var(--t3);margin-bottom:4px;letter-spacing:.5px}
+.hs-val{font-family:'DM Mono',monospace;font-size:15px;color:var(--t1);font-weight:500}
+
+/* ── FILTER CHIPS ── */
+.filter-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.filter-row::-webkit-scrollbar{display:none}
+.chip{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid var(--b1);background:var(--s2);color:var(--t3);transition:all .2s}
+.chip.active{background:var(--gold3);color:var(--gold);border-color:rgba(200,164,74,.3)}
+.chip:hover:not(.active){border-color:var(--b2);color:var(--t2)}
+
+/* ── ASSET CATEGORIES ── */
+.cat-block{margin-bottom:12px}
+.cat-hdr{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--rs);cursor:pointer;transition:background .2s}
+.cat-hdr:hover{background:var(--s2)}
+.cat-hdr.open{border-radius:var(--rs) var(--rs) 0 0;border-bottom-color:transparent}
+.cat-hdr-left{display:flex;align-items:center;gap:10px}
+.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cat-name{font-size:13px;font-weight:600}
+.cat-count{font-size:11px;color:var(--t3);font-weight:400}
+.cat-hdr-right{display:flex;align-items:center;gap:10px}
+.cat-total{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);font-weight:500}
+.chevron{color:var(--t3);font-size:11px;transition:transform .2s}
+.cat-hdr.open .chevron{transform:rotate(180deg)}
+.cat-body{background:var(--s1);border:1px solid var(--b1);border-top:none;border-radius:0 0 var(--rs) var(--rs);overflow:hidden;display:none}
+.cat-body.open{display:block}
+
+/* ── ASSET ITEM ── */
+.asset-item{padding:13px 16px;border-bottom:1px solid var(--b1);display:flex;align-items:flex-start;gap:12px}
+.asset-item:last-child{border-bottom:none}
+.asset-main{flex:1;min-width:0}
+.asset-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.asset-meta{font-size:11px;color:var(--t3);margin-bottom:4px}
+.asset-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+.tag-green{background:var(--gd);color:var(--green)}
+.tag-red{background:var(--rd);color:var(--red)}
+.tag-blue{background:var(--bd);color:var(--blue)}
+.tag-gold{background:var(--gold3);color:var(--gold)}
+.tag-gray{background:var(--s3);color:var(--t3)}
+.asset-right{text-align:right;flex-shrink:0}
+.asset-val{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;margin-bottom:3px}
+.asset-roi{font-size:11px}
+.asset-actions{display:flex;flex-direction:column;gap:5px;margin-left:4px}
+
+/* ── BAR ALLOCATION ── */
+.alloc-row{margin-bottom:14px}
+.alloc-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.alloc-name{font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
+.alloc-val{font-family:'DM Mono',monospace;font-size:12px;color:var(--t2)}
+.alloc-track{height:6px;background:var(--s3);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.alloc-fill{height:100%;border-radius:3px;transition:width .8s ease}
+.alloc-sub{font-size:11px;color:var(--t3)}
+
+/* ── TXN ITEM ── */
+.txn-item{padding:12px 0;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:12px}
+.txn-item:last-child{border-bottom:none}
+.txn-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.txn-info{flex:1;min-width:0}
+.txn-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn-meta{font-size:11px;color:var(--t3);margin-top:2px}
+.txn-amt{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;flex-shrink:0}
+
+/* ── GOALS ── */
+.goal-card{margin-bottom:12px}
+.goal-hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.goal-name{font-size:14px;font-weight:600}
+.goal-pct{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)}
+.goal-track{height:9px;background:var(--s3);border-radius:5px;overflow:hidden;margin-bottom:7px}
+.goal-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .7s}
+.goal-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--t3)}
+
+/* ── SALARY ── */
+.salary-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--b1)}
+.salary-row:last-child{border-bottom:none}
+.sal-left{flex:1}
+.sal-name{font-size:13px;font-weight:600}
+.sal-meta{font-size:11px;color:var(--t3);margin-top:2px}
+.sal-right{text-align:right}
+.sal-amt{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold)}
+.sal-pct{font-size:11px;color:var(--t3)}
+.alloc-summary-bar{height:12px;border-radius:6px;overflow:hidden;display:flex;margin:16px 0 8px}
+.asb-seg{height:100%;transition:width .6s}
+
+/* ── CHARTS ── */
+.chart-wrap{position:relative;height:200px;margin:10px 0}
+.chart-wrap-sm{position:relative;height:160px;margin:8px 0}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--s1);border:1px solid var(--b2);border-radius:var(--rx) var(--rx) 0 0;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s ease;padding-bottom:env(safe-area-inset-bottom,20px)}
+.overlay.open .modal{transform:translateY(0)}
+.modal-handle{width:38px;height:4px;background:var(--b2);border-radius:2px;margin:12px auto}
+.modal-hdr{padding:0 20px 14px;border-bottom:1px solid var(--b1)}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:3px}
+.modal-sub{font-size:11px;color:var(--t3)}
+.modal-body{padding:18px 20px}
+
+/* ── FORM ── */
+.fg{margin-bottom:14px}
+.fl{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--t2);margin-bottom:6px;display:block;text-transform:uppercase}
+.fi,.fs{width:100%;padding:10px 13px;border-radius:var(--rs);background:var(--s3);border:1px solid var(--b2);color:var(--t1);font-family:'Poppins',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.fi:focus,.fs:focus{border-color:var(--gold)}
+.fs option{background:var(--s3)}
+.fi::placeholder{color:var(--t4)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--b1)}
+.fi[type=number]{font-family:'DM Mono',monospace}
+
+/* ── REPORT ── */
+.report-stat{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--b1)}
+.report-stat:last-child{border-bottom:none}
+.rs-label{font-size:12px;color:var(--t2)}
+.rs-val{font-family:'DM Mono',monospace;font-size:14px;font-weight:500}
+
+/* ── SETTINGS ── */
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--b1)}
+.setting-row:last-child{border-bottom:none}
+.sr-left{flex:1}
+.sr-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.sr-sub{font-size:11px;color:var(--t3)}
+
+/* ── TOGGLE ── */
+.toggle{width:44px;height:24px;border-radius:12px;background:var(--s3);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.toggle.on::after{transform:translateX(20px)}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:40px 20px}
+.empty-ico{font-size:36px;margin-bottom:12px}
+.empty-txt{font-size:14px;color:var(--t2);margin-bottom:5px;font-weight:600}
+.empty-sub{font-size:12px;color:var(--t3)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--s3);border:1px solid var(--b2);border-radius:20px;padding:10px 20px;font-size:13px;color:var(--t1);z-index:600;opacity:0;transition:all .3s;white-space:nowrap;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── LIQUIDITY BADGE ── */
+.liq-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px}
+.liq-high{background:var(--gd);color:var(--green)}
+.liq-med{background:rgba(255,165,0,.1);color:#ffa500}
+.liq-low{background:var(--rd);color:var(--red)}
+
+.divider{height:1px;background:var(--b1);margin:14px 0}
+.text-muted{color:var(--t3);font-size:12px}
+.text-green{color:var(--green)}
+.text-red{color:var(--red)}
+.text-gold{color:var(--gold)}
+.mono{font-family:'DM Mono',monospace}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LOCK SCREEN ══════════════ -->
+<div id="lockScreen">
+  <div style="text-align:center">
+    <div class="lock-logo">WealthLens</div>
+    <div class="lock-sub" style="margin-top:4px" id="lockPrompt">Enter PIN to unlock</div>
+  </div>
+  <div class="pin-dots" id="pinDots">
+    <div class="pin-dot" id="pd0"></div>
+    <div class="pin-dot" id="pd1"></div>
+    <div class="pin-dot" id="pd2"></div>
+    <div class="pin-dot" id="pd3"></div>
+  </div>
+  <div class="pin-err" id="pinErr"></div>
+  <div class="pin-pad">
+    <button class="pin-key" onclick="pinPress('1')">1</button>
+    <button class="pin-key" onclick="pinPress('2')">2</button>
+    <button class="pin-key" onclick="pinPress('3')">3</button>
+    <button class="pin-key" onclick="pinPress('4')">4</button>
+    <button class="pin-key" onclick="pinPress('5')">5</button>
+    <button class="pin-key" onclick="pinPress('6')">6</button>
+    <button class="pin-key" onclick="pinPress('7')">7</button>
+    <button class="pin-key" onclick="pinPress('8')">8</button>
+    <button class="pin-key" onclick="pinPress('9')">9</button>
+    <button class="pin-key clear" onclick="pinClear()">⌫</button>
+    <button class="pin-key" onclick="pinPress('0')">0</button>
+    <button class="pin-key enter" onclick="pinEnter()">✓</button>
+  </div>
+  <div class="pin-setup-note" id="pinSetupNote"></div>
+</div>
+
+<!-- ══════════════ APP SHELL ══════════════ -->
+<div id="appShell" style="display:none;flex-direction:column;height:100%">
+
+<div class="topbar">
+  <div><span class="logo">WealthLens</span><span class="logo-ver">v2</span></div>
+  <div class="topbar-right">
+    <div class="sync-badge"><span class="sdot" id="sdot"></span><span id="slabel">Local</span></div>
+    <button class="btn btn-ghost btn-sm" onclick="openMod('backupMod')">☁</button>
+    <button class="btn btn-ghost btn-sm" onclick="showPage('settings')">⚙</button>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-tab active" onclick="showPage('dashboard',this)"><span class="nav-icon">📊</span>Dashboard</button>
+  <button class="nav-tab" onclick="showPage('assets',this)"><span class="nav-icon">📂</span>Assets</button>
+  <button class="nav-tab" onclick="showPage('salary',this)"><span class="nav-icon">💵</span>Salary</button>
+  <button class="nav-tab" onclick="showPage('txns',this)"><span class="nav-icon">🔄</span>Transfers</button>
+  <button class="nav-tab" onclick="showPage('goals',this)"><span class="nav-icon">🎯</span>Goals</button>
+  <button class="nav-tab" onclick="showPage('reports',this)"><span class="nav-icon">📋</span>Reports</button>
+</div>
+
+<div class="pages">
+
+<!-- ── DASHBOARD ── -->
+<div class="page active inner" id="page-dashboard">
+  <div class="hero">
+    <div class="hero-label">Total Net Worth</div>
+    <div class="hero-val" id="hw-nw">LKR 0</div>
+    <div class="hero-chg" id="hw-chg">—</div>
+    <div class="hero-grid">
+      <div class="hero-stat"><div class="hs-label">Invested</div><div class="hs-val" id="hw-inv">0</div></div>
+      <div class="hero-stat"><div class="hs-label">Total Gain/Loss</div><div class="hs-val" id="hw-gain">—</div></div>
+      <div class="hero-stat"><div class="hs-label">This Month Income</div><div class="hs-val" id="hw-inc">0</div></div>
+      <div class="hero-stat"><div class="hs-label">Overall ROI</div><div class="hs-val" id="hw-roi">—</div></div>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-row" id="dashFilter"></div>
+
+  <!-- Charts Row -->
+  <div class="card">
+    <div class="card-title">Allocation</div>
+    <div style="display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center">
+      <div style="position:relative;width:140px;height:140px">
+        <canvas id="pieChart" width="140" height="140"></canvas>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+          <div style="font-family:'Poppins',sans-serif;font-size:18px;color:var(--t1)" id="pie-center-val">0</div>
+          <div style="font-size:9px;color:var(--t3)">classes</div>
+        </div>
+      </div>
+      <div id="pieLegend"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Net Worth Trend</div>
+    <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">By Asset Class</div>
+    <div id="allocBars"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Recent Activity</div>
+    <div id="recentActivity"></div>
+  </div>
+</div>
+
+<!-- ── ASSETS ── -->
+<div class="page inner" id="page-assets">
+  <div class="sec-hdr">
+    <div class="sec-title">My Assets</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="openMod('addCatMod')">+ Class</button>
+      <button class="btn btn-gold btn-sm" onclick="openAddAsset()">+ Asset</button>
+    </div>
+  </div>
+  <div class="filter-row" id="assetFilter"></div>
+  <div id="assetList"></div>
+</div>
+
+<!-- ── SALARY ── -->
+<div class="page inner" id="page-salary">
+  <div class="sec-hdr">
+    <div class="sec-title">Salary Tracker</div>
+    <button class="btn btn-gold btn-sm" onclick="openMod('salaryMod')">+ Record</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">This Month</div>
+    <div id="thisMonthSalary"></div>
+    <div class="divider"></div>
+    <div class="card-title" style="margin-bottom:10px">Allocation Breakdown</div>
+    <div class="alloc-summary-bar" id="allocBar"></div>
+    <div id="allocLegend"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Salary History</div>
+    <div class="chart-wrap"><canvas id="salaryChart"></canvas></div>
+    <div id="salaryHistory"></div>
+  </div>
+</div>
+
+<!-- ── TRANSFERS ── -->
+<div class="page inner" id="page-txns">
+  <div class="sec-hdr">
+    <div class="sec-title">Transfer Log</div>
+    <button class="btn btn-gold btn-sm" onclick="openMod('txnMod')">+ Transfer</button>
+  </div>
+  <div class="filter-row" id="txnFilter"></div>
+  <div id="txnList"></div>
+</div>
+
+<!-- ── GOALS ── -->
+<div class="page inner" id="page-goals">
+  <div class="sec-hdr">
+    <div class="sec-title">Goals</div>
+    <button class="btn btn-gold btn-sm" onclick="openMod('goalMod')">+ Goal</button>
+  </div>
+  <div id="goalList"></div>
+</div>
+
+<!-- ── REPORTS ── -->
+<div class="page inner" id="page-reports">
+  <div class="sec-hdr"><div class="sec-title">Reports</div></div>
+  <div class="filter-row" id="reportFilter"></div>
+  <div id="reportContent"></div>
+</div>
+
+<!-- ── SETTINGS ── -->
+<div class="page inner" id="page-settings">
+  <div class="sec-hdr"><div class="sec-title">Settings</div><button class="btn btn-ghost btn-sm" onclick="showPage('dashboard')">← Back</button></div>
+  <div class="card">
+    <div class="card-title">Security</div>
+    <div class="setting-row">
+      <div class="sr-left"><div class="sr-title">PIN Lock</div><div class="sr-sub">Require PIN on open</div></div>
+      <button class="toggle" id="pinToggle" onclick="togglePin()"></button>
+    </div>
+    <div class="setting-row">
+      <div class="sr-left"><div class="sr-title">Change PIN</div><div class="sr-sub">Set a new 4-digit PIN</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="changePIN()">Change</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Asset Classes</div>
+    <div id="catManageList"></div>
+    <button class="btn btn-ghost btn-sm btn-full" style="margin-top:12px" onclick="openMod('addCatMod')">+ Add Custom Class</button>
+  </div>
+  <div class="card">
+    <div class="card-title">Backup & Restore</div>
+    <div class="setting-row">
+      <div class="sr-left"><div class="sr-title">Export Data</div><div class="sr-sub">Download encrypted JSON backup</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="exportData()">Export</button>
+    </div>
+    <div class="setting-row">
+      <div class="sr-left"><div class="sr-title">Import Data</div><div class="sr-sub">Restore from backup file</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">Import</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+  </div>
+  <div class="card">
+    <div class="card-title">Danger Zone</div>
+    <button class="btn btn-danger btn-full" onclick="clearData()">Clear All Data</button>
+  </div>
+</div>
+
+</div><!-- /pages -->
+</div><!-- /appShell -->
+
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════ MODALS ════════════════════════════════════════ -->
+
+<!-- ADD ASSET CLASS -->
+<div class="overlay" id="addCatMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title">Add Asset Class</div><div class="modal-sub">Create a new category for investments</div></div>
+  <div class="modal-body">
+    <div class="fg"><label class="fl">Class Name</label><input class="fi" id="cat-name" placeholder="e.g. Crypto, REITs, Bonds"></div>
+    <div class="fg"><label class="fl">Icon (emoji)</label><input class="fi" id="cat-icon" placeholder="e.g. 💎 🏦 📈" maxlength="4"></div>
+    <div class="fg"><label class="fl">Color</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap" id="colorPicker">
+        <div onclick="selColor(this,'#4a9eff')" style="width:28px;height:28px;border-radius:50%;background:#4a9eff;cursor:pointer;border:2px solid transparent"></div>
+        <div onclick="selColor(this,'#2ecc8e')" style="width:28px;height:28px;border-radius:50%;background:#2ecc8e;cursor:pointer;border:2px solid transparent"></div>
+        <div onclick="selColor(this,'#c8a44a')" style="width:28px;height:28px;border-radius:50%;background:#c8a44a;cursor:pointer;border:2px solid transparent"></div>
+        <div onclick="selColor(this,'#e85555')" style="width:28px;height:28px;border-radius:50%;background:#e85555;cursor:pointer;border:2px solid transparent"></div>
+        <div onclick="selColor(this,'#9b6dff')" style="width:28px;height:28px;border-radius:50%;background:#9b6dff;cursor:pointer;border:2px solid transparent"></div>
+        <div onclick="selColor(this,'#fb923c')" style="width:28px;height:28px;border-radius:50%;background:#fb923c;cursor:pointer;border:2px solid transparent"></div>
+        <div onclick="selColor(this,'#f472b6')" style="width:28px;height:28px;border-radius:50%;background:#f472b6;cursor:pointer;border:2px solid transparent"></div>
+        <div onclick="selColor(this,'#a3e635')" style="width:28px;height:28px;border-radius:50%;background:#a3e635;cursor:pointer;border:2px solid transparent"></div>
+      </div>
+      <input class="fi" id="cat-color" placeholder="#hex" style="margin-top:8px">
+    </div>
+    <div class="fg"><label class="fl">Liquidity</label>
+      <select class="fs" id="cat-liquidity">
+        <option value="high">High — can sell within days</option>
+        <option value="medium">Medium — weeks/months</option>
+        <option value="low">Low — takes months/years (e.g. Land)</option>
+      </select>
+    </div>
+    <div class="f-actions">
+      <button class="btn btn-ghost" onclick="closeMod('addCatMod')">Cancel</button>
+      <button class="btn btn-gold" onclick="addCategory()">Add Class</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- ADD ASSET -->
+<div class="overlay" id="addAssetMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title" id="addAssetTitle">Add Asset</div><div class="modal-sub">Record a new investment holding</div></div>
+  <div class="modal-body">
+    <input type="hidden" id="asset-edit-id">
+    <div class="fg"><label class="fl">Asset Class</label><select class="fs" id="asset-cat" onchange="assetCatChange()"></select></div>
+    <div class="fg"><label class="fl">Name / Label</label><input class="fi" id="asset-name" placeholder="e.g. HNB Savings, Eagle FD 2025, JKH Shares"></div>
+    <div class="fg"><label class="fl">Institution / Bank / Broker</label><input class="fi" id="asset-org" placeholder="e.g. HNB, Combank, NDB Wealth, CSE Broker"></div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Invested Amount (LKR)</label><input class="fi" id="asset-invested" type="number" placeholder="0" oninput="calcReturn()"></div>
+      <div class="fg"><label class="fl">Current Value (LKR)</label><input class="fi" id="asset-value" type="number" placeholder="0" oninput="calcReturn()"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Date of Investment</label><input class="fi" id="asset-date" type="date"></div>
+      <div class="fg"><label class="fl">Return % (auto)</label><input class="fi" id="asset-return" type="number" step="0.01" placeholder="Auto-calculated" readonly style="color:var(--gold)"></div>
+    </div>
+    <div class="fg" id="asset-land-reval" style="display:none">
+      <label class="fl">Last Valuation Date</label>
+      <input class="fi" id="asset-reval-date" type="date">
+    </div>
+    <div class="fg"><label class="fl">Expected/Target Return % p.a.</label><input class="fi" id="asset-target-rate" type="number" step="0.01" placeholder="e.g. 12.5"></div>
+    <div class="fg"><label class="fl">Notes</label><input class="fi" id="asset-notes" placeholder="Maturity date, units, conditions..."></div>
+    <div class="f-actions">
+      <button class="btn btn-ghost" onclick="closeMod('addAssetMod')">Cancel</button>
+      <button class="btn btn-gold" id="assetSaveBtn" onclick="saveAsset()">Add Asset</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- REVALUE ASSET (Land / manual) -->
+<div class="overlay" id="revalMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title">Update Valuation</div><div class="modal-sub">Enter current market value</div></div>
+  <div class="modal-body">
+    <input type="hidden" id="reval-id">
+    <div class="fg"><label class="fl">New Current Value (LKR)</label><input class="fi" id="reval-value" type="number" placeholder="0"></div>
+    <div class="fg"><label class="fl">Valuation Date</label><input class="fi" id="reval-date" type="date"></div>
+    <div class="fg"><label class="fl">Notes</label><input class="fi" id="reval-note" placeholder="Surveyor report, agent valuation..."></div>
+    <div class="f-actions">
+      <button class="btn btn-ghost" onclick="closeMod('revalMod')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveReval()">Update</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- SALARY -->
+<div class="overlay" id="salaryMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title">Record Salary</div><div class="modal-sub">Log monthly income and allocations</div></div>
+  <div class="modal-body">
+    <div class="frow">
+      <div class="fg"><label class="fl">Month</label><input class="fi" id="sal-month" type="month"></div>
+      <div class="fg"><label class="fl">Net Salary (LKR)</label><input class="fi" id="sal-amount" type="number" placeholder="0" oninput="renderSalAllocInputs()"></div>
+    </div>
+    <div class="card-title" style="margin:14px 0 10px">Allocate to Portfolios</div>
+    <div id="salAllocInputs"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:8px 0;border-top:1px solid var(--b1)">
+      <span style="font-size:12px;color:var(--t3)">Unallocated</span>
+      <span class="mono" id="salUnalloc" style="font-size:13px;color:var(--gold)">LKR 0</span>
+    </div>
+    <div class="f-actions">
+      <button class="btn btn-ghost" onclick="closeMod('salaryMod')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveSalary()">Save</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- TRANSFER -->
+<div class="overlay" id="txnMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title">Record Transfer</div><div class="modal-sub">Move money between portfolios</div></div>
+  <div class="modal-body">
+    <div class="fg"><label class="fl">Type</label>
+      <select class="fs" id="txn-type" onchange="txnTypeChange()">
+        <option value="transfer">🔄 Transfer (Portfolio → Portfolio)</option>
+        <option value="invest">📥 New Investment (External → Portfolio)</option>
+        <option value="withdraw">📤 Withdrawal (Portfolio → External)</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Description</label><input class="fi" id="txn-desc" placeholder="e.g. Moved FD maturity to Equity Fund"></div>
+    <div class="fg"><label class="fl">Amount (LKR)</label><input class="fi" id="txn-amount" type="number" placeholder="0"></div>
+    <div class="fg" id="txn-from-grp"><label class="fl">From Asset</label>
+      <select class="fs" id="txn-from"><option value="">— External Source —</option></select>
+    </div>
+    <div class="fg" id="txn-to-grp"><label class="fl">To Asset</label>
+      <select class="fs" id="txn-to"><option value="">— Select Asset —</option></select>
+    </div>
+    <div class="fg"><label class="fl">Date</label><input class="fi" id="txn-date" type="date"></div>
+    <div class="f-actions">
+      <button class="btn btn-ghost" onclick="closeMod('txnMod')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveTransfer()">Record</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- GOAL -->
+<div class="overlay" id="goalMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title">Set Goal</div><div class="modal-sub">Track a financial target</div></div>
+  <div class="modal-body">
+    <div class="fg"><label class="fl">Goal Name</label><input class="fi" id="goal-name" placeholder="e.g. Emergency Fund, Land Purchase"></div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Target (LKR)</label><input class="fi" id="goal-target" type="number" placeholder="0"></div>
+      <div class="fg"><label class="fl">Current (LKR)</label><input class="fi" id="goal-current" type="number" placeholder="0"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label class="fl">Target Date</label><input class="fi" id="goal-date" type="date"></div>
+      <div class="fg"><label class="fl">Monthly Contribution</label><input class="fi" id="goal-monthly" type="number" placeholder="0"></div>
+    </div>
+    <div class="fg"><label class="fl">Linked Asset Class</label>
+      <select class="fs" id="goal-cat"><option value="">— None —</option></select>
+    </div>
+    <div class="f-actions">
+      <button class="btn btn-ghost" onclick="closeMod('goalMod')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveGoal()">Create</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- BACKUP -->
+<div class="overlay" id="backupMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title">☁ Backup & Restore</div><div class="modal-sub">Manual export/import + Google Drive guide</div></div>
+  <div class="modal-body">
+    <div style="background:var(--s3);border-radius:var(--rs);padding:14px;margin-bottom:14px;border:1px solid var(--b2)">
+      <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:6px">📱 Transfer to new phone</div>
+      <div style="font-size:12px;color:var(--t3);line-height:1.7">1. Tap Export below → file downloads<br>2. Upload to Google Drive / WhatsApp to yourself<br>3. On new phone: open WealthLens → Import<br>4. Select the JSON file → all data restored</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-gold btn-full" onclick="exportData()">⬇ Export Backup</button>
+      <button class="btn btn-ghost btn-full" onclick="document.getElementById('importFile2').click()">⬆ Import Backup</button>
+      <input type="file" id="importFile2" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+  </div>
+</div></div>
+
+<!-- PIN CHANGE -->
+<div class="overlay" id="pinChangeMod"><div class="modal">
+  <div class="modal-handle"></div>
+  <div class="modal-hdr"><div class="modal-title">Change PIN</div><div class="modal-sub"></div></div>
+  <div class="modal-body">
+    <div class="fg"><label class="fl">New 4-digit PIN</label><input class="fi" id="new-pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••"></div>
+    <div class="fg"><label class="fl">Confirm PIN</label><input class="fi" id="confirm-pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••"></div>
+    <div class="f-actions">
+      <button class="btn btn-ghost" onclick="closeMod('pinChangeMod')">Cancel</button>
+      <button class="btn btn-gold" onclick="savePIN()">Save PIN</button>
+    </div>
+  </div>
+</div></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+const DEFAULT_CATS = [
+  {id:'savings', name:'Savings',       icon:'💰', color:'#60a5fa', liquidity:'high'},
+  {id:'fd',      name:'Fixed Deposits',icon:'🏦', color:'#a78bfa', liquidity:'medium'},
+  {id:'mmf',     name:'Money Market',  icon:'📈', color:'#34d399', liquidity:'high'},
+  {id:'equity',  name:'Equity Funds',  icon:'🚀', color:'#f472b6', liquidity:'medium'},
+  {id:'shares',  name:'CSE Shares',    icon:'📊', color:'#fb923c', liquidity:'medium'},
+  {id:'land',    name:'Land / REIT',   icon:'🏘', color:'#a3e635', liquidity:'low'},
+  {id:'gold',    name:'Gold',          icon:'✨', color:'#c8a44a', liquidity:'medium'},
+];
+
+let DB = {
+  categories: JSON.parse(JSON.stringify(DEFAULT_CATS)),
+  assets: [],
+  transactions: [],
+  salaryRecords: [],
+  goals: [],
+  revaluations: [],
+  snapshots: [],
+  pin: null,
+  pinEnabled: false,
+  lastSaved: null,
+};
+
+let charts = {};
+let selectedColor = '#4a9eff';
+let currentPage = 'dashboard';
+let dashFilterCat = 'all';
+let assetFilterCat = 'all';
+let txnFilterType = 'all';
+let reportMonth = '';
+
+// ══════════════════════════════════════════════════════
+// PIN SYSTEM
+// ══════════════════════════════════════════════════════
+let pinBuffer = '';
+let pinStep = 'check'; // 'check' | 'setup' | 'confirm'
+let pinNew = '';
+
+function initLock() {
+  const stored = DB.pin;
+  if (!stored || !DB.pinEnabled) { unlock(); return; }
+  pinStep = 'check';
+  document.getElementById('lockPrompt').textContent = 'Enter PIN to unlock';
+  document.getElementById('pinSetupNote').textContent = '';
+  document.getElementById('pinErr').textContent = '';
+  document.getElementById('lockScreen').style.display = 'flex';
+}
+
+function pinPress(d) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += d;
+  updateDots();
+}
+function pinClear() { pinBuffer = pinBuffer.slice(0,-1); updateDots(); }
+function updateDots() {
+  for(let i=0;i<4;i++) document.getElementById('pd'+i).classList.toggle('filled', i < pinBuffer.length);
+}
+function pinEnter() {
+  if (pinBuffer.length !== 4) { document.getElementById('pinErr').textContent = 'Enter 4 digits'; return; }
+  if (pinStep === 'check') {
+    if (hashPin(pinBuffer) === DB.pin) { pinBuffer=''; updateDots(); unlock(); }
+    else { document.getElementById('pinErr').textContent = 'Incorrect PIN'; pinBuffer=''; updateDots(); }
+  } else if (pinStep === 'setup') {
+    pinNew = pinBuffer; pinBuffer=''; updateDots();
+    pinStep = 'confirm';
+    document.getElementById('lockPrompt').textContent = 'Confirm your PIN';
+    document.getElementById('pinErr').textContent = '';
+  } else if (pinStep === 'confirm') {
+    if (pinBuffer === pinNew) {
+      DB.pin = hashPin(pinBuffer); DB.pinEnabled = true; save();
+      pinBuffer=''; updateDots(); unlock();
+      document.getElementById('pinToggle').classList.add('on');
+    } else {
+      document.getElementById('pinErr').textContent = 'PINs do not match';
+      pinBuffer=''; pinNew=''; pinStep='setup'; updateDots();
+      document.getElementById('lockPrompt').textContent = 'Set a 4-digit PIN';
+    }
+  }
+}
+function hashPin(p) { let h=0; for(let c of p) h=(h<<5)-h+c.charCodeAt(0); return String(h); }
+function unlock() {
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('appShell').style.display = 'flex';
+}
+function changePIN() {
+  pinStep = 'setup'; pinBuffer=''; pinNew='';
+  document.getElementById('lockPrompt').textContent = 'Set a new 4-digit PIN';
+  document.getElementById('pinSetupNote').textContent = 'You will need to enter it twice';
+  document.getElementById('pinErr').textContent = '';
+  updateDots();
+  document.getElementById('lockScreen').style.display = 'flex';
+  document.getElementById('appShell').style.display = 'none';
+}
+function togglePin() {
+  const btn = document.getElementById('pinToggle');
+  if (DB.pinEnabled) {
+    DB.pinEnabled = false; DB.pin = null; save();
+    btn.classList.remove('on'); toast('PIN lock disabled');
+  } else { changePIN(); }
+}
+
+// ══════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════
+let navBtns = [];
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  currentPage = name;
+  if (btn) { document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  renderPage(name);
+}
+function renderPage(name) {
+  if (name==='dashboard') renderDashboard();
+  if (name==='assets') renderAssets();
+  if (name==='salary') renderSalary();
+  if (name==='txns') renderTxns();
+  if (name==='goals') renderGoals();
+  if (name==='reports') renderReports();
+  if (name==='settings') renderSettings();
+}
+
+// ══════════════════════════════════════════════════════
+// DATA HELPERS
+// ══════════════════════════════════════════════════════
+function uid() { return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+function today() { return new Date().toISOString().slice(0,10); }
+function thisMonth() { return new Date().toISOString().slice(0,7); }
+function fmt(n) { if(n===null||n===undefined||isNaN(n))return'—'; return'LKR '+Number(n).toLocaleString('en-LK',{maximumFractionDigits:0}); }
+function fmtShort(n) { if(!n)return'0'; const a=Math.abs(n); if(a>=1e6)return(n/1e6).toFixed(1)+'M'; if(a>=1e3)return(n/1e3).toFixed(0)+'K'; return n.toFixed(0); }
+function fmtPct(n) { if(isNaN(n))return'—'; return (n>=0?'+':'')+n.toFixed(2)+'%'; }
+function cat(id) { return DB.categories.find(c=>c.id===id)||{name:id,icon:'📦',color:'#888',liquidity:'medium'}; }
+function totNW() { return DB.assets.reduce((s,a)=>s+(+a.currentValue||0),0); }
+function totInv() { return DB.assets.reduce((s,a)=>s+(+a.invested||0),0); }
+function isThisMonth(d) { if(!d)return false; return d.slice(0,7)===thisMonth(); }
+
+function catTotals() {
+  const m={};
+  DB.categories.forEach(c=>m[c.id]={value:0,invested:0});
+  DB.assets.forEach(a=>{
+    if(!m[a.catId]) m[a.catId]={value:0,invested:0};
+    m[a.catId].value += (+a.currentValue||0);
+    m[a.catId].invested += (+a.invested||0);
+  });
+  return m;
+}
+
+function calcCAGR(invested, current, dateStr) {
+  if (!invested || !current || !dateStr) return null;
+  const years = (Date.now() - new Date(dateStr)) / (365.25*24*3600*1000);
+  if (years < 0.1) return null;
+  return (Math.pow(current/invested, 1/years)-1)*100;
+}
+
+// ══════════════════════════════════════════════════════
+// SAVE / LOAD
+// ══════════════════════════════════════════════════════
+function save() {
+  DB.lastSaved = new Date().toISOString();
+  localStorage.setItem('wl3', JSON.stringify(DB));
+  document.getElementById('sdot').className = 'sdot ok';
+  document.getElementById('slabel').textContent = 'Saved';
+  setTimeout(()=>{document.getElementById('sdot').className='sdot';document.getElementById('slabel').textContent='Local';},1500);
+}
+function load() {
+  const raw = localStorage.getItem('wl3');
+  if (raw) try { DB = {...DB,...JSON.parse(raw)}; } catch(e){}
+  renderPage(currentPage);
+}
+
+// ══════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════
+function renderDashboard() {
+  renderDashFilter();
+  const nw = filteredNW();
+  const inv = filteredInv();
+  const gain = nw - inv;
+  const roi = inv>0? gain/inv*100:0;
+
+  document.getElementById('hw-nw').textContent = fmt(nw);
+  const chgEl = document.getElementById('hw-chg');
+  if (inv>0) {
+    chgEl.className='hero-chg'+(gain<0?' neg':'');
+    chgEl.innerHTML=(gain>=0?'▲':'▼')+' '+fmt(Math.abs(gain))+' ('+Math.abs(roi).toFixed(1)+'%)';
+  } else chgEl.textContent='Add assets to begin tracking';
+
+  document.getElementById('hw-inv').textContent='LKR '+fmtShort(inv);
+  document.getElementById('hw-gain').textContent=(gain>=0?'+':'')+fmt(gain);
+  document.getElementById('hw-gain').style.color=gain>=0?'var(--green)':'var(--red)';
+  document.getElementById('hw-roi').textContent=fmtPct(roi);
+  document.getElementById('hw-roi').style.color=roi>=0?'var(--green)':'var(--red)';
+
+  const incMonth = DB.salaryRecords.filter(s=>isThisMonth(s.month+'-01')).reduce((s,r)=>s+(+r.amount||0),0);
+  document.getElementById('hw-inc').textContent='LKR '+fmtShort(incMonth);
+
+  renderPieChart();
+  renderTrendChart();
+  renderAllocBars();
+  renderRecentActivity();
+}
+
+function filteredAssets() {
+  if (dashFilterCat==='all') return DB.assets;
+  return DB.assets.filter(a=>a.catId===dashFilterCat);
+}
+function filteredNW() { return filteredAssets().reduce((s,a)=>s+(+a.currentValue||0),0); }
+function filteredInv() { return filteredAssets().reduce((s,a)=>s+(+a.invested||0),0); }
+
+function renderDashFilter() {
+  const el = document.getElementById('dashFilter');
+  const html = ['<span class="chip'+(dashFilterCat==='all'?' active':'')+'" onclick="setDashFilter(\'all\',this)">All</span>',
+    ...DB.categories.filter(c=>DB.assets.some(a=>a.catId===c.id)).map(c=>
+      `<span class="chip${dashFilterCat===c.id?' active':''}" onclick="setDashFilter('${c.id}',this)">${c.icon} ${c.name}</span>`)
+  ].join('');
+  el.innerHTML = html;
+}
+function setDashFilter(id) { dashFilterCat=id; renderDashboard(); }
+
+function renderPieChart() {
+  const ct = catTotals();
+  const nw = totNW();
+  const entries = Object.entries(ct).filter(([k,v])=>v.value>0);
+  const labels = entries.map(([k])=>cat(k).name);
+  const data = entries.map(([k,v])=>v.value);
+  const colors = entries.map(([k])=>cat(k).color);
+
+  document.getElementById('pie-center-val').textContent = entries.length;
+  document.getElementById('pieLegend').innerHTML = entries.map(([k,v])=>{
+    const pct = nw>0?(v.value/nw*100).toFixed(1):'0';
+    return `<div class="legend-row" style="display:flex;align-items:center;gap:7px;margin-bottom:7px">
+      <div style="width:8px;height:8px;border-radius:50%;background:${cat(k).color};flex-shrink:0"></div>
+      <div style="font-size:11px;color:var(--t2);flex:1">${cat(k).icon} ${cat(k).name}</div>
+      <div style="font-size:11px;color:var(--t1);font-family:'DM Mono',monospace">${pct}%</div>
+    </div>`;
+  }).join('');
+
+  if (charts.pie) charts.pie.destroy();
+  if (!entries.length) return;
+  charts.pie = new Chart(document.getElementById('pieChart'), {
+    type:'doughnut',
+    data:{labels, datasets:[{data, backgroundColor:colors, borderWidth:2, borderColor:'#0e1219', hoverOffset:4}]},
+    options:{cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fmt(c.raw)+' ('+((c.raw/nw)*100).toFixed(1)+'%)'}}}},animation:{duration:600}}
+  });
+}
+
+function renderTrendChart() {
+  const snaps = DB.snapshots.slice(-12);
+  if (charts.trend) charts.trend.destroy();
+  // Add today's snapshot
+  const allSnaps = [...snaps, {date:today(), value:totNW()}];
+  if (!allSnaps.length) return;
+  charts.trend = new Chart(document.getElementById('trendChart'), {
+    type:'line',
+    data:{
+      labels: allSnaps.map(s=>s.date.slice(0,7)),
+      datasets:[{
+        data: allSnaps.map(s=>s.value),
+        borderColor:'#c8a44a', backgroundColor:'rgba(200,164,74,.08)',
+        fill:true, tension:0.4, pointRadius:3, pointBackgroundColor:'#c8a44a', borderWidth:2
+      }]
+    },
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)}}},
+      scales:{x:{ticks:{color:'#4a5a72',font:{size:10}},grid:{color:'rgba(255,255,255,.03)'}},
+              y:{ticks:{color:'#4a5a72',font:{size:10},callback:v=>'LKR '+fmtShort(v)},grid:{color:'rgba(255,255,255,.05)'}}}}
+  });
+}
+
+function renderAllocBars() {
+  const ct = catTotals();
+  const nw = totNW();
+  const el = document.getElementById('allocBars');
+  const entries = Object.entries(ct).filter(([k,v])=>v.value>0).sort((a,b)=>b[1].value-a[1].value);
+  if(!entries.length){el.innerHTML='<div class="empty"><div class="empty-ico">📂</div><div class="empty-txt">No assets yet</div></div>';return;}
+  el.innerHTML = entries.map(([k,v])=>{
+    const pct=nw>0?v.value/nw*100:0;
+    const roi=v.invested>0?(v.value-v.invested)/v.invested*100:null;
+    const c=cat(k);
+    return `<div class="alloc-row">
+      <div class="alloc-top">
+        <div class="alloc-name"><span style="width:8px;height:8px;border-radius:50%;background:${c.color};display:inline-block"></span>${c.icon} ${c.name}</div>
+        <div class="alloc-val">${fmt(v.value)}</div>
+      </div>
+      <div class="alloc-track"><div class="alloc-fill" style="width:${pct}%;background:${c.color}"></div></div>
+      <div class="alloc-sub">${pct.toFixed(1)}% of portfolio ${roi!==null?'· ROI: <span style="color:'+(roi>=0?'var(--green)':'var(--red)')+'">'+fmtPct(roi)+'</span>':''}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderRecentActivity() {
+  const el = document.getElementById('recentActivity');
+  const all = [
+    ...DB.transactions.map(t=>({...t,_type:'txn',_date:t.date})),
+    ...DB.salaryRecords.map(s=>({...s,_type:'salary',_date:s.month+'-01'})),
+    ...DB.revaluations.map(r=>({...r,_type:'reval',_date:r.date})),
+  ].sort((a,b)=>b._date.localeCompare(a._date)).slice(0,8);
+
+  if(!all.length){el.innerHTML='<div class="empty"><div class="empty-ico">📋</div><div class="empty-txt">No activity yet</div></div>';return;}
+  el.innerHTML = all.map(item=>{
+    if(item._type==='txn') return txnItemHTML(item);
+    if(item._type==='salary') return `<div class="txn-item"><div class="txn-ico" style="background:var(--gd)">💵</div><div class="txn-info"><div class="txn-title">Salary — ${item.month}</div><div class="txn-meta">Recorded income</div></div><div class="txn-amt text-green">+${fmt(item.amount)}</div></div>`;
+    const a = DB.assets.find(x=>x.id===item.assetId);
+    return `<div class="txn-item"><div class="txn-ico" style="background:var(--gold3)">📊</div><div class="txn-info"><div class="txn-title">Revaluation — ${a?a.name:'Asset'}</div><div class="txn-meta">${item.date} ${item.note?'· '+item.note:''}</div></div><div class="txn-amt text-gold">${fmt(item.value)}</div></div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// ASSETS
+// ══════════════════════════════════════════════════════
+function renderAssets() {
+  renderAssetFilter();
+  const el = document.getElementById('assetList');
+  const catsToShow = assetFilterCat==='all' ? DB.categories : DB.categories.filter(c=>c.id===assetFilterCat);
+  let html = '';
+  catsToShow.forEach(c=>{
+    const assets = DB.assets.filter(a=>a.catId===c.id);
+    if(!assets.length) return;
+    const total = assets.reduce((s,a)=>s+(+a.currentValue||0),0);
+    html+=`<div class="cat-block">
+      <div class="cat-hdr" onclick="toggleCat('cb-${c.id}',this)">
+        <div class="cat-hdr-left"><span class="cat-dot" style="background:${c.color}"></span><span class="cat-name">${c.icon} ${c.name}</span><span class="cat-count">(${assets.length})</span></div>
+        <div class="cat-hdr-right"><span class="cat-total">${fmt(total)}</span><span class="chevron">▼</span></div>
+      </div>
+      <div class="cat-body" id="cb-${c.id}">${assets.map(a=>assetItemHTML(a,c)).join('')}</div>
+    </div>`;
+  });
+  if(!html) html=`<div class="empty"><div class="empty-ico">📂</div><div class="empty-txt">No assets yet</div><div class="empty-sub">Tap "+ Asset" to add your first investment</div></div>`;
+  el.innerHTML=html;
+}
+
+function renderAssetFilter() {
+  const el = document.getElementById('assetFilter');
+  el.innerHTML = ['<span class="chip'+(assetFilterCat==='all'?' active':'')+'" onclick="setAssetFilter(\'all\')">All</span>',
+    ...DB.categories.map(c=>`<span class="chip${assetFilterCat===c.id?' active':''}" onclick="setAssetFilter('${c.id}')">${c.icon} ${c.name}</span>`)
+  ].join('');
+}
+function setAssetFilter(id){assetFilterCat=id;renderAssets();}
+
+function assetItemHTML(a,c) {
+  const gain = (+a.currentValue||0)-(+a.invested||0);
+  const roi = a.invested>0?(gain/a.invested*100):null;
+  const cagr = calcCAGR(+a.invested,+a.currentValue,a.date);
+  const lastReval = DB.revaluations.filter(r=>r.assetId===a.id).slice(-1)[0];
+  const liq = cat(a.catId).liquidity;
+  const liqClass = liq==='high'?'liq-high':liq==='medium'?'liq-med':'liq-low';
+  const liqLabel = liq==='high'?'Liquid':liq==='medium'?'Semi-liquid':'Illiquid';
+  return `<div class="asset-item">
+    <div class="asset-main">
+      <div class="asset-name">${a.name}</div>
+      <div class="asset-meta">${a.org||''}${a.date?' · Since '+a.date:''}${a.targetRate?' · Target: '+a.targetRate+'%':''}</div>
+      <div class="asset-tags">
+        ${roi!==null?`<span class="tag ${roi>=0?'tag-green':'tag-red'}">${roi>=0?'+':''}${roi.toFixed(1)}% ROI</span>`:''}
+        ${cagr!==null?`<span class="tag tag-blue">CAGR ${cagr.toFixed(1)}%</span>`:''}
+        <span class="liq-badge ${liqClass}">${liqLabel}</span>
+        ${lastReval?`<span class="tag tag-gold">Valued ${lastReval.date}</span>`:''}
+      </div>
+      ${a.notes?`<div class="asset-meta" style="margin-top:4px;color:var(--t4)">${a.notes}</div>`:''}
+    </div>
+    <div class="asset-right">
+      <div class="asset-val">${fmt(a.currentValue)}</div>
+      <div class="asset-roi ${gain>=0?'text-green':'text-red'}">${gain>=0?'+':''}${fmt(Math.abs(gain))}</div>
+    </div>
+    <div class="asset-actions">
+      <button class="btn btn-ghost btn-xs btn-icon" onclick="editAsset('${a.id}')">✏</button>
+      ${c.liquidity==='low'||a.catId==='land'||a.catId==='gold'?`<button class="btn btn-ghost btn-xs btn-icon" onclick="openReval('${a.id}')">↑</button>`:''}
+    </div>
+  </div>`;
+}
+
+function toggleCat(id,hdr) {
+  const b=document.getElementById(id);
+  const open=b.classList.toggle('open');
+  hdr.classList.toggle('open',open);
+}
+
+function openAddAsset() {
+  document.getElementById('asset-edit-id').value='';
+  document.getElementById('addAssetTitle').textContent='Add Asset';
+  document.getElementById('assetSaveBtn').textContent='Add Asset';
+  populateCatSelect('asset-cat');
+  document.getElementById('asset-name').value='';
+  document.getElementById('asset-org').value='';
+  document.getElementById('asset-invested').value='';
+  document.getElementById('asset-value').value='';
+  document.getElementById('asset-return').value='';
+  document.getElementById('asset-date').value=today();
+  document.getElementById('asset-target-rate').value='';
+  document.getElementById('asset-notes').value='';
+  document.getElementById('asset-reval-date').value='';
+  assetCatChange();
+  openMod('addAssetMod');
+}
+
+function editAsset(id) {
+  const a=DB.assets.find(x=>x.id===id); if(!a) return;
+  document.getElementById('asset-edit-id').value=id;
+  document.getElementById('addAssetTitle').textContent='Edit Asset';
+  document.getElementById('assetSaveBtn').textContent='Save Changes';
+  populateCatSelect('asset-cat');
+  document.getElementById('asset-cat').value=a.catId;
+  document.getElementById('asset-name').value=a.name;
+  document.getElementById('asset-org').value=a.org||'';
+  document.getElementById('asset-invested').value=a.invested||'';
+  document.getElementById('asset-value').value=a.currentValue||'';
+  document.getElementById('asset-date').value=a.date||'';
+  document.getElementById('asset-target-rate').value=a.targetRate||'';
+  document.getElementById('asset-notes').value=a.notes||'';
+  document.getElementById('asset-reval-date').value=a.revalDate||'';
+  calcReturn();
+  assetCatChange();
+  openMod('addAssetMod');
+}
+
+function assetCatChange() {
+  const c = DB.categories.find(x=>x.id===document.getElementById('asset-cat').value);
+  const isLand = c && (c.liquidity==='low'||c.id==='land');
+  document.getElementById('asset-land-reval').style.display=isLand?'block':'none';
+}
+
+function calcReturn() {
+  const inv=+document.getElementById('asset-invested').value;
+  const val=+document.getElementById('asset-value').value;
+  if(inv>0&&val) { document.getElementById('asset-return').value=((val-inv)/inv*100).toFixed(2); }
+  else document.getElementById('asset-return').value='';
+}
+
+function saveAsset() {
+  const id=document.getElementById('asset-edit-id').value;
+  const name=document.getElementById('asset-name').value.trim();
+  const catId=document.getElementById('asset-cat').value;
+  const inv=+document.getElementById('asset-invested').value||0;
+  const val=+document.getElementById('asset-value').value||inv;
+  if(!name){toast('Enter an asset name');return;}
+
+  const obj={id:id||uid(),catId,name,org:document.getElementById('asset-org').value.trim(),
+    invested:inv,currentValue:val,date:document.getElementById('asset-date').value,
+    targetRate:+document.getElementById('asset-target-rate').value||null,
+    notes:document.getElementById('asset-notes').value.trim(),
+    revalDate:document.getElementById('asset-reval-date').value,
+    createdAt:new Date().toISOString()};
+
+  if(id) { const i=DB.assets.findIndex(x=>x.id===id); if(i>=0) DB.assets[i]=obj; }
+  else DB.assets.push(obj);
+
+  takeSnapshot();
+  save(); renderPage(currentPage); closeMod('addAssetMod'); toast(id?'Updated ✓':'Asset added ✓');
+}
+
+function openReval(assetId) {
+  document.getElementById('reval-id').value=assetId;
+  document.getElementById('reval-value').value='';
+  document.getElementById('reval-date').value=today();
+  document.getElementById('reval-note').value='';
+  openMod('revalMod');
+}
+
+function saveReval() {
+  const assetId=document.getElementById('reval-id').value;
+  const val=+document.getElementById('reval-value').value;
+  if(!val){toast('Enter a value');return;}
+  const a=DB.assets.find(x=>x.id===assetId); if(!a) return;
+  a.currentValue=val;
+  DB.revaluations.push({id:uid(),assetId,value:val,date:document.getElementById('reval-date').value,note:document.getElementById('reval-note').value});
+  takeSnapshot(); save(); renderPage(currentPage); closeMod('revalMod'); toast('Valuation updated ✓');
+}
+
+// ══════════════════════════════════════════════════════
+// CATEGORIES
+// ══════════════════════════════════════════════════════
+function addCategory() {
+  const name=document.getElementById('cat-name').value.trim();
+  if(!name){toast('Enter a class name');return;}
+  const color=document.getElementById('cat-color').value||selectedColor;
+  const icon=document.getElementById('cat-icon').value||'📦';
+  DB.categories.push({id:uid(),name,icon,color,liquidity:document.getElementById('cat-liquidity').value});
+  save(); renderPage(currentPage); closeMod('addCatMod');
+  document.getElementById('cat-name').value=''; document.getElementById('cat-icon').value=''; document.getElementById('cat-color').value='';
+  toast('Asset class added ✓');
+}
+
+function selColor(el,col) {
+  selectedColor=col;
+  document.getElementById('cat-color').value=col;
+  document.querySelectorAll('#colorPicker div').forEach(d=>d.style.border='2px solid transparent');
+  el.style.border='2px solid white';
+}
+
+function populateCatSelect(elId) {
+  const sel=document.getElementById(elId);
+  sel.innerHTML=DB.categories.map(c=>`<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// SALARY
+// ══════════════════════════════════════════════════════
+function renderSalary() {
+  const thisM = DB.salaryRecords.find(s=>s.month===thisMonth());
+  const el=document.getElementById('thisMonthSalary');
+  if(thisM) {
+    el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="text-muted">Net Salary — ${thisM.month}</span><span class="mono text-green" style="font-size:18px">${fmt(thisM.amount)}</span></div>`;
+    renderAllocSummary(thisM);
+  } else {
+    el.innerHTML=`<div class="text-muted" style="font-size:13px">No salary recorded this month</div>`;
+    document.getElementById('allocBar').innerHTML='';
+    document.getElementById('allocLegend').innerHTML='';
+  }
+
+  renderSalaryChart();
+
+  const hist=document.getElementById('salaryHistory');
+  const recs=[...DB.salaryRecords].reverse().slice(0,6);
+  hist.innerHTML=recs.map(r=>`<div class="salary-row">
+    <div class="sal-left"><div class="sal-name">${r.month}</div><div class="sal-meta">${r.allocations?(Object.values(r.allocations).reduce((s,v)=>s+(+v||0),0)>0?'Allocated':''):''}</div></div>
+    <div class="sal-right"><div class="sal-amt">${fmt(r.amount)}</div></div>
+  </div>`).join('');
+}
+
+function renderAllocSummary(rec) {
+  if(!rec||!rec.allocations) return;
+  const bar=document.getElementById('allocBar');
+  const leg=document.getElementById('allocLegend');
+  const total=+rec.amount||0;
+  bar.innerHTML='';leg.innerHTML='';
+  let used=0;
+  Object.entries(rec.allocations).forEach(([catId,amt])=>{
+    const a=+amt||0; if(!a) return;
+    const pct=total>0?a/total*100:0;
+    used+=a;
+    const c=cat(catId);
+    bar.innerHTML+=`<div class="asb-seg" style="width:${pct}%;background:${c.color}"></div>`;
+    leg.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><div style="display:flex;align-items:center;gap:7px"><div style="width:8px;height:8px;border-radius:50%;background:${c.color}"></div><span style="font-size:12px;color:var(--t2)">${c.icon} ${c.name}</span></div><div style="text-align:right"><div class="mono" style="font-size:12px">${fmt(a)}</div><div style="font-size:10px;color:var(--t3)">${pct.toFixed(0)}%</div></div></div>`;
+  });
+  const unalloc=total-used;
+  if(unalloc>0){
+    const pct=unalloc/total*100;
+    bar.innerHTML+=`<div class="asb-seg" style="width:${pct}%;background:var(--b2)"></div>`;
+    leg.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--t3)">Unallocated</span><span class="mono" style="font-size:12px;color:var(--t3)">${fmt(unalloc)}</span></div>`;
+  }
+}
+
+function renderSalaryChart() {
+  const recs=DB.salaryRecords.slice(-8);
+  if(charts.salary) charts.salary.destroy();
+  if(!recs.length) return;
+  charts.salary=new Chart(document.getElementById('salaryChart'),{
+    type:'bar',
+    data:{labels:recs.map(r=>r.month),datasets:[{data:recs.map(r=>+r.amount),backgroundColor:'rgba(200,164,74,.6)',borderColor:'var(--gold)',borderWidth:1,borderRadius:4}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)}}},
+      scales:{x:{ticks:{color:'#4a5a72',font:{size:10}},grid:{display:false}},y:{ticks:{color:'#4a5a72',font:{size:10},callback:v=>'LKR '+fmtShort(v)},grid:{color:'rgba(255,255,255,.04)'}}}}
+  });
+}
+
+function renderSalAllocInputs() {
+  const total=+document.getElementById('sal-amount').value||0;
+  const el=document.getElementById('salAllocInputs');
+  el.innerHTML=DB.categories.map(c=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+    <div style="width:8px;height:8px;border-radius:50%;background:${c.color};flex-shrink:0"></div>
+    <label style="font-size:12px;color:var(--t2);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.icon} ${c.name}</label>
+    <input class="fi" type="number" id="sal-alloc-${c.id}" placeholder="0" oninput="updateUnalloc()" style="width:110px;padding:7px 10px;font-size:13px">
+  </div>`).join('');
+  updateUnalloc();
+}
+
+function updateUnalloc() {
+  const total=+document.getElementById('sal-amount').value||0;
+  const used=DB.categories.reduce((s,c)=>s+(+document.getElementById('sal-alloc-'+c.id)?.value||0),0);
+  const unalloc=total-used;
+  const el=document.getElementById('salUnalloc');
+  el.textContent=fmt(unalloc);
+  el.style.color=unalloc<0?'var(--red)':'var(--gold)';
+}
+
+function saveSalary() {
+  const month=document.getElementById('sal-month').value;
+  const amount=+document.getElementById('sal-amount').value;
+  if(!month||!amount){toast('Enter month and amount');return;}
+  const allocations={};
+  DB.categories.forEach(c=>{
+    const v=+document.getElementById('sal-alloc-'+c.id)?.value||0;
+    if(v) allocations[c.id]=v;
+  });
+  const existing=DB.salaryRecords.findIndex(s=>s.month===month);
+  const rec={id:uid(),month,amount,allocations,recordedAt:new Date().toISOString()};
+  if(existing>=0) DB.salaryRecords[existing]=rec;
+  else DB.salaryRecords.push(rec);
+  // Auto-invest allocations
+  Object.entries(allocations).forEach(([catId,amt])=>{
+    DB.transactions.push({id:uid(),type:'invest',desc:'Salary allocation — '+cat(catId).name,amount:+amt,from:null,to:catId,date:month+'-01'});
+  });
+  save(); renderSalary(); closeMod('salaryMod'); toast('Salary recorded ✓');
+}
+
+function openSalaryMod() {
+  document.getElementById('sal-month').value=thisMonth();
+  document.getElementById('sal-amount').value='';
+  renderSalAllocInputs();
+  openMod('salaryMod');
+}
+
+// ══════════════════════════════════════════════════════
+// TRANSFERS
+// ══════════════════════════════════════════════════════
+function renderTxns() {
+  const types=['all','transfer','invest','withdraw'];
+  document.getElementById('txnFilter').innerHTML=types.map(t=>`<span class="chip${txnFilterType===t?' active':''}" onclick="setTxnFilter('${t}')">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`).join('');
+  const el=document.getElementById('txnList');
+  let txns=[...DB.transactions].reverse();
+  if(txnFilterType!=='all') txns=txns.filter(t=>t.type===txnFilterType);
+  if(!txns.length){el.innerHTML='<div class="empty"><div class="empty-ico">🔄</div><div class="empty-txt">No transactions</div></div>';return;}
+  el.innerHTML='<div class="card" style="padding:0 18px">'+txns.map(t=>txnItemHTML(t)).join('')+'</div>';
+}
+function setTxnFilter(f){txnFilterType=f;renderTxns();}
+
+function txnItemHTML(t) {
+  const icons={income:'💵',invest:'📥',transfer:'🔄',withdraw:'📤'};
+  const bgs={income:'var(--gd)',invest:'var(--bd)',transfer:'var(--pd)',withdraw:'var(--rd)'};
+  const amtCols={income:'text-green',invest:'text-blue',transfer:'text-gold',withdraw:'text-red'};
+  const fromName=t.from?assetOrCatName(t.from):'External';
+  const toName=t.to?assetOrCatName(t.to):'External';
+  return `<div class="txn-item">
+    <div class="txn-ico" style="background:${bgs[t.type]||bgs.transfer}">${icons[t.type]||'💸'}</div>
+    <div class="txn-info">
+      <div class="txn-title">${t.desc||t.type}</div>
+      <div class="txn-meta">${t.date||''} ${t.from?'· '+fromName:''}${t.to?' → '+toName:''}</div>
+    </div>
+    <div class="txn-amt ${amtCols[t.type]||''}">${fmt(t.amount)}</div>
+  </div>`;
+}
+
+function assetOrCatName(id) {
+  const a=DB.assets.find(x=>x.id===id);
+  if(a) return a.name;
+  const c=DB.categories.find(x=>x.id===id);
+  if(c) return c.name;
+  return id;
+}
+
+function txnTypeChange() {
+  const type=document.getElementById('txn-type').value;
+  document.getElementById('txn-from-grp').style.display=type==='invest'?'none':'block';
+  document.getElementById('txn-to-grp').style.display=type==='withdraw'?'none':'block';
+}
+
+function populateAssetSelectTxn(elId, addExt=false) {
+  const sel=document.getElementById(elId);
+  sel.innerHTML=(addExt?'<option value="">— External —</option>':'')+DB.assets.map(a=>`<option value="${a.id}">${cat(a.catId).icon} ${a.name} (${fmt(a.currentValue)})</option>`).join('');
+}
+
+function saveTransfer() {
+  const type=document.getElementById('txn-type').value;
+  const desc=document.getElementById('txn-desc').value.trim();
+  const amount=+document.getElementById('txn-amount').value;
+  const from=document.getElementById('txn-from')?.value||null;
+  const to=document.getElementById('txn-to')?.value||null;
+  const date=document.getElementById('txn-date').value||today();
+  if(!amount){toast('Enter amount');return;}
+
+  // Update balances
+  if(from) { const a=DB.assets.find(x=>x.id===from); if(a) a.currentValue=Math.max(0,a.currentValue-amount); }
+  if(to) { const a=DB.assets.find(x=>x.id===to); if(a) a.currentValue+=amount; }
+
+  DB.transactions.push({id:uid(),type,desc:desc||type,amount,from,to,date});
+  takeSnapshot(); save(); renderTxns(); closeMod('txnMod'); toast('Recorded ✓');
+}
+
+// ══════════════════════════════════════════════════════
+// GOALS
+// ══════════════════════════════════════════════════════
+function renderGoals() {
+  const el=document.getElementById('goalList');
+  if(!DB.goals.length){el.innerHTML='<div class="empty"><div class="empty-ico">🎯</div><div class="empty-txt">No goals yet</div><div class="empty-sub">Tap "+ Goal" to set a financial target</div></div>';return;}
+  el.innerHTML=DB.goals.map(g=>{
+    const pct=g.target>0?Math.min(g.current/g.target*100,100):0;
+    const remaining=g.target-g.current;
+    let deadline='',projection='';
+    if(g.date){ const days=Math.round((new Date(g.date)-new Date())/86400000); deadline=days>0?days+' days left':'Deadline passed!'; }
+    if(g.monthly&&remaining>0){ const months=Math.ceil(remaining/g.monthly); projection=`~${months} months at ${fmt(g.monthly)}/mo`; }
+    return `<div class="card goal-card">
+      <div class="goal-hdr">
+        <div class="goal-name">${g.name}</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="goal-pct">${pct.toFixed(0)}%</span>
+          <button class="btn btn-ghost btn-xs" onclick="deleteGoal('${g.id}')">✕</button>
+        </div>
+      </div>
+      <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>
+      <div class="goal-meta">
+        <span>${fmt(g.current)} of ${fmt(g.target)}</span>
+        <span>${pct<100?fmt(remaining)+' to go':'🎉 Achieved!'}</span>
+      </div>
+      ${deadline?`<div style="font-size:11px;color:var(--t3);margin-top:5px">⏱ ${deadline}${projection?' · '+projection:''}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function saveGoal() {
+  const name=document.getElementById('goal-name').value.trim();
+  const target=+document.getElementById('goal-target').value;
+  if(!name||!target){toast('Enter name and target');return;}
+  DB.goals.push({id:uid(),name,target,current:+document.getElementById('goal-current').value||0,date:document.getElementById('goal-date').value,monthly:+document.getElementById('goal-monthly').value||0,catId:document.getElementById('goal-cat').value});
+  save(); renderGoals(); closeMod('goalMod'); toast('Goal created ✓');
+}
+function deleteGoal(id){if(!confirm('Delete goal?'))return;DB.goals=DB.goals.filter(g=>g.id!==id);save();renderGoals();}
+
+// ══════════════════════════════════════════════════════
+// REPORTS
+// ══════════════════════════════════════════════════════
+function renderReports() {
+  const months=[...new Set([...DB.salaryRecords.map(s=>s.month),...DB.assets.map(a=>a.date?.slice(0,7)).filter(Boolean)])].sort().reverse();
+  const rFilter=document.getElementById('reportFilter');
+  rFilter.innerHTML='<span class="chip '+(reportMonth===''?'active':'')+'" onclick="setReportMonth(\'\')">Overall</span>'+months.map(m=>`<span class="chip ${reportMonth===m?'active':''}" onclick="setReportMonth('${m}')">${m}</span>`).join('');
+
+  const nw=totNW(); const inv=totInv(); const gain=nw-inv;
+  const roi=inv>0?gain/inv*100:0;
+  const ct=catTotals();
+
+  // CAGR per asset
+  const cagrs=DB.assets.map(a=>({name:a.name,cagr:calcCAGR(+a.invested,+a.currentValue,a.date)})).filter(x=>x.cagr!==null).sort((a,b)=>b.cagr-a.cagr);
+
+  // Liquidity breakdown
+  const liqMap={high:0,medium:0,low:0};
+  DB.assets.forEach(a=>{const l=cat(a.catId).liquidity;liqMap[l]+=(+a.currentValue||0);});
+
+  document.getElementById('reportContent').innerHTML=`
+    <div class="card">
+      <div class="card-title">Portfolio Summary</div>
+      <div class="report-stat"><span class="rs-label">Total Net Worth</span><span class="rs-val">${fmt(nw)}</span></div>
+      <div class="report-stat"><span class="rs-label">Total Invested</span><span class="rs-val">${fmt(inv)}</span></div>
+      <div class="report-stat"><span class="rs-label">Total Gain/Loss</span><span class="rs-val" style="color:${gain>=0?'var(--green)':'var(--red)'}">${fmt(gain)}</span></div>
+      <div class="report-stat"><span class="rs-label">Overall ROI</span><span class="rs-val" style="color:${roi>=0?'var(--green)':'var(--red)'}">${fmtPct(roi)}</span></div>
+      <div class="report-stat"><span class="rs-label">Total Assets</span><span class="rs-val">${DB.assets.length}</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">CAGR by Asset</div>
+      ${cagrs.length?cagrs.map(x=>`<div class="report-stat"><span class="rs-label">${x.name}</span><span class="rs-val" style="color:${x.cagr>=0?'var(--green)':'var(--red)'}">${fmtPct(x.cagr)}</span></div>`).join(''):`<div class="text-muted">Need at least 1 month of data for CAGR</div>`}
+    </div>
+    <div class="card">
+      <div class="card-title">Liquidity Overview</div>
+      <div class="report-stat"><span class="rs-label"><span class="liq-badge liq-high">Liquid</span> (Savings, MMF)</span><span class="rs-val">${fmt(liqMap.high)}</span></div>
+      <div class="report-stat"><span class="rs-label"><span class="liq-badge liq-med">Semi-liquid</span> (Shares, FD)</span><span class="rs-val">${fmt(liqMap.medium)}</span></div>
+      <div class="report-stat"><span class="rs-label"><span class="liq-badge liq-low">Illiquid</span> (Land, etc.)</span><span class="rs-val">${fmt(liqMap.low)}</span></div>
+      <div class="report-stat"><span class="rs-label">Liquid ratio</span><span class="rs-val">${nw>0?((liqMap.high+liqMap.medium)/nw*100).toFixed(1)+'%':'—'}</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Salary Summary</div>
+      <div class="report-stat"><span class="rs-label">Total Income Recorded</span><span class="rs-val">${fmt(DB.salaryRecords.reduce((s,r)=>s+(+r.amount||0),0))}</span></div>
+      <div class="report-stat"><span class="rs-label">Months Recorded</span><span class="rs-val">${DB.salaryRecords.length}</span></div>
+      <div class="report-stat"><span class="rs-label">Avg Monthly Salary</span><span class="rs-val">${DB.salaryRecords.length?fmt(DB.salaryRecords.reduce((s,r)=>s+(+r.amount||0),0)/DB.salaryRecords.length):'—'}</span></div>
+    </div>
+    <div style="margin-top:4px">
+      <button class="btn btn-ghost btn-full" onclick="exportReport()">📋 Export Report (JSON)</button>
+    </div>`;
+}
+function setReportMonth(m){reportMonth=m;renderReports();}
+
+function exportReport() {
+  const rpt={generated:new Date().toISOString(),netWorth:totNW(),totalInvested:totInv(),roi:(totNW()-totInv())/totInv()*100,assets:DB.assets,categories:DB.categories};
+  const blob=new Blob([JSON.stringify(rpt,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wealthlens-report-'+today()+'.json';a.click();
+  toast('Report exported ✓');
+}
+
+// ══════════════════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════════════════
+function renderSettings() {
+  document.getElementById('pinToggle').classList.toggle('on',!!DB.pinEnabled);
+  const cl=document.getElementById('catManageList');
+  cl.innerHTML=DB.categories.map(c=>`<div class="salary-row">
+    <div class="sal-left"><div class="sal-name">${c.icon} ${c.name}</div><div class="sal-meta">${c.liquidity} liquidity</div></div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div style="width:14px;height:14px;border-radius:50%;background:${c.color}"></div>
+      ${!DEFAULT_CATS.find(d=>d.id===c.id)?`<button class="btn btn-danger btn-xs" onclick="deleteCat('${c.id}')">✕</button>`:''}
+    </div>
+  </div>`).join('');
+}
+
+function deleteCat(id) {
+  if(DB.assets.some(a=>a.catId===id)){toast("Can't delete — has assets");return;}
+  if(!confirm('Remove this asset class?'))return;
+  DB.categories=DB.categories.filter(c=>c.id!==id);
+  save();renderSettings();toast('Removed');
+}
+
+// ══════════════════════════════════════════════════════
+// BACKUP
+// ══════════════════════════════════════════════════════
+function exportData() {
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='wealthlens-backup-'+today()+'.json';a.click();
+  toast('Backup exported ✓ — upload to Google Drive');
+}
+function importData(e) {
+  const file=e.target.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(d.assets!==undefined){DB=d;save();renderPage(currentPage);toast('Data restored ✓');closeMod('backupMod');}else toast('Invalid file');}catch{toast('Could not read file');}};
+  r.readAsText(file);
+}
+function clearData(){if(!confirm('Delete ALL data? Export backup first!'))return;localStorage.removeItem('wl3');DB={categories:JSON.parse(JSON.stringify(DEFAULT_CATS)),assets:[],transactions:[],salaryRecords:[],goals:[],revaluations:[],snapshots:[],pin:null,pinEnabled:false,lastSaved:null};renderPage(currentPage);toast('Cleared');}
+
+function savePIN() {
+  const p1=document.getElementById('new-pin').value;
+  const p2=document.getElementById('confirm-pin').value;
+  if(p1.length!==4||isNaN(+p1)){toast('Enter a 4-digit PIN');return;}
+  if(p1!==p2){toast('PINs do not match');return;}
+  DB.pin=hashPin(p1);DB.pinEnabled=true;save();
+  document.getElementById('pinToggle').classList.add('on');
+  closeMod('pinChangeMod');toast('PIN set ✓');
+}
+
+// ══════════════════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════════════════
+function openMod(id) {
+  if(id==='salaryMod') openSalaryMod();
+  if(id==='txnMod') { populateAssetSelectTxn('txn-from',true); populateAssetSelectTxn('txn-to'); document.getElementById('txn-date').value=today(); txnTypeChange(); }
+  if(id==='goalMod') { populateCatSelect('goal-cat'); document.getElementById('goal-cat').insertAdjacentHTML('afterbegin','<option value="">— None —</option>'); }
+  document.getElementById(id).classList.add('open');
+}
+function closeMod(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+
+// ══════════════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════════════
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+function takeSnapshot() {
+  const today_s=today();
+  const existing=DB.snapshots.findIndex(s=>s.date===today_s);
+  const snap={date:today_s,value:totNW()};
+  if(existing>=0) DB.snapshots[existing]=snap;
+  else DB.snapshots.push(snap);
+  if(DB.snapshots.length>60) DB.snapshots=DB.snapshots.slice(-60);
+}
+
+// ══════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════
+load();
+initLock();
+
+<script>
+// ── SERVICE WORKER (PWA offline support) ──
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'wealthlens-v2';
+    const URLS  = [self.location.href];
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(URLS)));
+      self.skipWaiting();
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(caches.keys().then(keys =>
+        Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      ));
+      self.clients.claim();
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    });
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const url  = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url, { scope: './' })
+    .then(() => console.log('WealthLens SW registered'))
+    .catch(e => console.log('SW reg failed:', e));
+}
+
+// ── PWA INSTALL PROMPT ──
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after 3 seconds if not already installed
+  setTimeout(() => {
+    if (deferredPrompt && document.getElementById('installBanner')) {
+      document.getElementById('installBanner').style.display = 'flex';
+    }
+  }, 3000);
+});
+window.addEventListener('appinstalled', () => {
+  if (document.getElementById('installBanner'))
+    document.getElementById('installBanner').style.display = 'none';
+  deferredPrompt = null;
+});
+function triggerInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+  }
+}
+</script>
+</body>
+</html>
